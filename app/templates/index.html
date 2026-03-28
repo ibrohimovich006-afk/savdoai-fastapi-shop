@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <h1 class="logo">SavdoAI Shop</h1>
+            <nav>
+                <a href="/">Bosh sahifa</a>
+                <a href="/catalog">Katalog</a>
+                <a href="/assistant">AI Tavsiya</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container hero">
+        <div class="hero-text">
+            <h2>Telefon aksessuarlari do‘koni</h2>
+            <p>G‘iloflar, quvvatlagichlar, kabellar va boshqa aksessuarlar.</p>
+            <a class="btn" href="/catalog">Mahsulotlarni ko‘rish</a>
+        </div>
+    </main>
+</body>
+</html>

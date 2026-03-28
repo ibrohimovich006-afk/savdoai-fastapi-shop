@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <h1 class="logo">SavdoAI Shop</h1>
+            <nav>
+                <a href="/">Bosh sahifa</a>
+                <a href="/catalog">Katalog</a>
+                <a href="/assistant">AI Tavsiya</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 30px 0;">
+        <h2>AI Tavsiya yordamchisi</h2>
+        <p>Masalan: <b>iPhone 13</b>, <b>charger</b>, <b>kabel</b>, <b>airpods</b></p>
+
+        <form method="get" action="/assistant" class="filter-form">
+            <input
+                type="text"
+                name="q"
+                placeholder="Masalan: iPhone 13 uchun aksessuar"
+                value="{{ q }}"
+            >
+            <button type="submit" class="btn">Tavsiya olish</button>
+        </form>
+
+        {% if q %}
+            <h3>Natijalar:</h3>
+
+            <div class="products">
+                {% for product in products %}
+                <div class="card">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                    {% endif %}
+
+                    <h3>{{ product.name }}</h3>
+                    <p><strong>Narx:</strong> {{ product.price }} so‘m</p>
+                    <p><strong>Brend:</strong> {{ product.brand or '-' }}</p>
+                    <p><strong>Mos model:</strong> {{ product.compatible_model or '-' }}</p>
+                    <p>{{ product.short_description or '' }}</p>
+
+                    <a class="btn" href="/product/{{ product.id }}">Batafsil</a>
+                </div>
+                {% else %}
+                <p>Mos mahsulot topilmadi.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>
